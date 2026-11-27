@@ -89,17 +89,22 @@ ENV XDG_DATA_HOME=/opt/sandbox-agent/share
 RUN useradd -m -s /bin/bash sandbox \
     && echo "sandbox ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/sandbox \
     && chmod 0440 /etc/sudoers.d/sandbox \
-    && mkdir -p /workspace /opt/sandbox-agent/share /home/sandbox/.local/share \
+    && echo "user ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/e2b-user \
+    && chmod 0440 /etc/sudoers.d/e2b-user \
+    && visudo -cf /etc/sudoers.d/sandbox \
+    && visudo -cf /etc/sudoers.d/e2b-user \
+    && mkdir -p /workspace /opt/sandbox-agent/share /home/sandbox/.local/share /etc/skel/.local/share \
     && chown sandbox:sandbox /workspace \
-    && chmod 0775 /workspace \
+    && chmod 0777 /workspace \
     && curl -fsSL "https://releases.rivet.dev/sandbox-agent/${SANDBOX_AGENT_VERSION}/binaries/sandbox-agent-x86_64-unknown-linux-musl" -o /usr/local/bin/sandbox-agent \
     && chmod 0755 /usr/local/bin/sandbox-agent \
     && sandbox-agent install-agent --all \
     && chmod -R a+rX /opt/sandbox-agent \
-    && mkdir -p /root/.local/share /home/sandbox/.local/share \
+    && mkdir -p /root/.local/share /home/sandbox/.local/share /etc/skel/.local/share \
     && if [ -d /opt/sandbox-agent/share/sandbox-agent ]; then \
          ln -sfn /opt/sandbox-agent/share/sandbox-agent /home/sandbox/.local/share/sandbox-agent; \
          ln -sfn /opt/sandbox-agent/share/sandbox-agent /root/.local/share/sandbox-agent; \
+         ln -sfn /opt/sandbox-agent/share/sandbox-agent /etc/skel/.local/share/sandbox-agent; \
        fi \
     && chown -R sandbox:sandbox /home/sandbox/.local
 
