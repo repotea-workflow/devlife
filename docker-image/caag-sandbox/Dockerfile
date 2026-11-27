@@ -105,12 +105,12 @@ RUN useradd -m -s /bin/bash sandbox \
 
 # Layer 6: ossutil v2 + rclone
 ARG OSSUTIL_VERSION=2.4.1
-ARG RCLONE_VERSION=v1.76.0
+ARG RCLONE_REL=v1.76.0
 RUN curl -fsSL "https://gosspublic.alicdn.com/ossutil/v2/${OSSUTIL_VERSION}/ossutil-${OSSUTIL_VERSION}-linux-amd64.zip" -o /tmp/ossutil.zip \
     && unzip -q /tmp/ossutil.zip -d /tmp/ossutil_extract \
     && install -m 0755 "/tmp/ossutil_extract/ossutil-${OSSUTIL_VERSION}-linux-amd64/ossutil" /usr/local/bin/ossutil \
     && rm -rf /tmp/ossutil.zip /tmp/ossutil_extract \
-    && curl -fsSL "https://github.com/rclone/rclone/releases/download/${RCLONE_VERSION}/rclone-${RCLONE_VERSION}-linux-amd64.deb" -o /tmp/rclone.deb \
+    && curl -fsSL "https://github.com/rclone/rclone/releases/download/${RCLONE_REL}/rclone-${RCLONE_REL}-linux-amd64.deb" -o /tmp/rclone.deb \
     && dpkg -i /tmp/rclone.deb \
     && rm -f /tmp/rclone.deb
 
