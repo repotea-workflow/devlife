@@ -66,12 +66,13 @@ RUN curl -fsSL "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/
 
 # Layer 3: nvm + latest Node.js + pnpm/tsx/typescript (usable in both interactive and non-interactive shells)
 ARG NVM_VERSION=v0.41.0
+ARG PI_CODING_AGENT_VERSION=1.7.0
 RUN mkdir -p "${NVM_DIR}" \
     && PROFILE=/dev/null curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/${NVM_VERSION}/install.sh" | bash \
     && bash -c 'set -euo pipefail; source "${NVM_DIR}/nvm.sh"; nvm install node; nvm alias default node; NODE_ROOT=$(dirname "$(dirname "$(nvm which default)")"); ln -sfn "$NODE_ROOT" "${NVM_DIR}/current"' \
     && printf 'export NVM_DIR=%s\n[ -s "%s/nvm.sh" ] && . "%s/nvm.sh"\n[ -s "%s/bash_completion" ] && . "%s/bash_completion"\n' "${NVM_DIR}" "${NVM_DIR}" "${NVM_DIR}" "${NVM_DIR}" "${NVM_DIR}" > /etc/profile.d/nvm.sh \
     && chmod 0644 /etc/profile.d/nvm.sh \
-    && npm install -g pnpm tsx typescript \
+    && npm install -g pnpm tsx typescript "@earendil-works/pi-coding-agent@${PI_CODING_AGENT_VERSION}" \
     && npm cache clean --force
 
 # Layer 4: uv + common Python data/office/OSS packages
@@ -138,6 +139,7 @@ RUN node --version \
     && ossutil version \
     && rclone version \
     && sandbox-agent --version \
+    && pi --version \
     && ls -la /opt/sandbox-agent/share
 
 WORKDIR /workspace
